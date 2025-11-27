@@ -3,19 +3,14 @@ cmake_minimum_required(VERSION 3.15)
 project(untar
   DESCRIPTION "Untar in memory pet project"
   VERSION 0.1.0
-  LANGUAGES CXX)
+  LANGUAGES CXX
+)
 
-if(CMAKE_CXX_STANDARD)
-  set(CMAKE_CXX_STANDARD 11)
-endif()
+option(BUILD_EXAMPLES "BUILD_EXAMPLES" OFF)
 
-if(CMAKE_BUILD_TYPE)
-  set(CMAKE_BUILD_TYPE Release)
-endif()
-
-option(USE_MYMATH "BUILD_EXAMPLES" ON)
-
-add_library(${PROJECT_NAME} STATIC src/untar.cpp)
+add_library(${PROJECT_NAME}
+  src/untar.cpp
+)
 
 target_include_directories(${PROJECT_NAME}
   PUBLIC
@@ -23,7 +18,9 @@ target_include_directories(${PROJECT_NAME}
     $<INSTALL_INTERFACE:include>
 )
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_20)
-set_target_properties(${PROJECT_NAME} PROPERTIES CXX_EXTENSIONS OFF)
+set_target_properties(${PROJECT_NAME} PROPERTIES
+  CXX_EXTENSIONS OFF
+)
 
 include(CMakePackageConfigHelpers)
 
